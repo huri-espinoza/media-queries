@@ -1,0 +1,351 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+nav {
+    display: flex;
+    padding: 10px;
+    grid-area: menu;
+    background: #a56e52;
+    color: white;
+}
+li {
+    display: none;
+}
+
+div.card {
+    display: none;
+}
+
+main {
+    grid-area: main;
+    display: none;
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    grid-area: footer;
+    background: black;
+    color: white;
+    padding: 10px;
+}
+
+select {
+  width: 350px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+select option {
+  background-color: #fff;
+  color: #333;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.logo-name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Pacifico', 'Segoe UI', Arial, cursive, sans-serif;
+    font-weight: 400;
+    color: white;
+}
+
+.primary-title {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.default-title {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #120b3f;
+}
+
+.logo-image {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    background-image: url('../img/bebe.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+}
+
+@media screen and (min-width: 300px) and (max-width: 575px) {
+    .container {
+        display: grid;
+        grid-template-rows: 1fr 1fr 5fr 1fr 0.5fr;
+        grid-template-areas: 
+        "menu"
+        "order-by"
+        "main"
+        "pagination"
+        "footer"
+        ;
+    }
+
+    main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+@media screen and (min-width: 576px) {
+    .container {
+        display: grid;
+        grid-template-areas: 
+        "menu order-by order-by order-by"
+        "menu main main main"
+        "footer pagination pagination pagination"
+        ;
+        grid-template-columns: 2fr 10fr;
+        grid-template-rows: 1fr 1fr 1fr;
+        height: 100vh;
+        width: 100vw;
+    }
+
+    nav {
+        display: block;
+        padding: 20px;
+        background-color: #a56e52;
+        color: white;
+    }
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        justify-content: center;
+        align-items: flex-start;
+        font-weight: bold;
+        cursor: pointer;
+        color: white;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+        margin-top: 20px;
+    }
+
+    li {
+        display: flex;
+        gap: 20px;
+        transition: color 0.3s ease;
+    }
+
+    li.active {
+        color: #120b3f;
+    }
+
+    li:hover {
+        color: #120b3f;
+    }
+
+    .menu {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: white;
+        gap: 40px;
+    }
+
+    i.fa-bars {
+        display: none;
+    }
+
+    div.card-mobile {
+        display: none;
+    }
+
+    div.card {
+        display: flex;
+    }
+
+    main {
+        grid-area: main;
+        display: grid;
+        grid-template-columns: repeat(4, auto);
+        gap: 15px;
+    }
+
+    select {
+        width: 70vw;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+    }
+    
+}
+
+.order-by {
+    display: flex;
+    grid-area: order-by;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-direction: column;
+    margin-bottom: 10px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 25px;
+    letter-spacing: 0.5px;
+    color: #120b3f;
+}
+
+.card-mobile {
+    border: solid 1px gray;
+    background-color: white;
+    width: 350px;
+    height: 550px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    justify-self: center;
+    flex-direction: column;
+    gap: 15px;
+    border-radius: 10px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 25px;
+    letter-spacing: 0.5px;
+    color: #120b3f;
+}
+
+.card-mobile img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.card {
+    border: solid 1px gray;
+    background-color: white;
+    width: 250px;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    justify-self: center;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 10px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    color: #120b3f;
+}
+
+.card img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+
+.button-buy {
+    background-color: #a56e52;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 90%;
+    align-self: center;
+    text-align: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.pagination {
+    grid-area: pagination;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #120b3f;
+}
+
+.pagination button {
+    background-color: #a56e52;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 16px;
+    margin: 0 2px;
+    cursor: pointer;
+}
+
+.pagination button:hover {
+    background-color: #8c5a41;
+}
+
+.pagination .active {
+    background-color: #120b3f;
+    color: #fff;
+}
+
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    padding: 0 20px;
+    color: white;
+    font-size: 14px;
+    height: 100%;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.social-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: white;
+}
+
